@@ -15,17 +15,16 @@ A connection check or simple catalog lookup does not require business metric def
 
 ## Discover schemas and help users get started
 
-Reuse schemas already verified in the current session. When you need to find candidate tables after verifying connectivity, inspect a bounded catalog result:
+Reuse schemas already verified in the current session. After verifying connectivity, use the [CLI catalog](https://www.scopedb.io/docs/guides/scopedb-cli/catalog) to inspect a known table directly or narrow table discovery to the relevant database or schema:
 
 ```sh
-scope query --format json 'FROM system.tables LIMIT 10'
+scope catalog list tables --schema '<database.schema>' --format json
+scope catalog get --table '<qualified-table-name>' --format json
 ```
 
-Distinguish user tables from `system` metadata tables, and narrow the filter by schema or table name if the result hits the `LIMIT`. Inspect relevant tables with [`DESCRIBE TABLE`](https://www.scopedb.io/docs/reference/commands/statements/describe-table):
+When the table is already named, run `scope catalog get --table '<qualified-table-name>' --format json` directly. When discovering unknown schemas, start with `scope catalog list databases`, then `scope catalog list schemas --database '<database>'` and `scope catalog list tables --schema '<database.schema>'` (or `scope catalog list tables --database '<database>'`); omit scope filters only when listing a small workspace. Use `scope catalog list views` to discover views.
 
-```sh
-scope query --format json 'DESCRIBE TABLE <qualified-table-name>'
-```
+Each column definition shows its `data_type`, `comment`, and `indexes`, plus the `expression` for a [computed column](https://www.scopedb.io/docs/reference/computed-columns). Catalog discovery works with legacy statements disabled. If the workspace enables system views, `FROM system.tables` can also list tables. `DESCRIBE TABLE` additionally requires legacy statements.
 
 Determine output field types from table metadata, documented expressions, or explicit `::type` casts rather than guessing from column names or small samples. For flexible `object` or `any` columns, inspect only the nested keys and bounded rows needed for the current question. Consult the [ScopeQL reference](../scopeql/index.md) for language rules and function signatures.
 
