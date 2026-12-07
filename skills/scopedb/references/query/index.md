@@ -15,19 +15,25 @@ A connection check or simple catalog lookup does not require business metric def
 
 ## Discover schemas and help users get started
 
-Reuse schemas already verified in the current session. When you need to find candidate tables after verifying connectivity, inspect a bounded catalog result:
+Reuse schemas already verified in the current session. For schema discovery, use [`scope catalog`](https://www.scopedb.io/docs/guides/scopedb-cli/catalog) and keep inspection bounded rather than dumping the entire workspace catalog unnecessarily.
+
+When the qualified table name is already known, inspect its definition directly:
 
 ```sh
-scope query --format json 'FROM system.tables LIMIT 10'
+scope catalog get --table '<qualified-table-name>' --format json
 ```
 
-Distinguish user tables from `system` metadata tables, and narrow the filter by schema or table name if the result hits the `LIMIT`. Inspect relevant tables with [`DESCRIBE TABLE`](https://www.scopedb.io/docs/reference/commands/statements/describe-table):
+Otherwise, narrow discovery through databases, schemas, and tables (or use `scope catalog list views` for views):
 
 ```sh
-scope query --format json 'DESCRIBE TABLE <qualified-table-name>'
+scope catalog list databases --format json
+scope catalog list schemas --database '<database>' --format json
+scope catalog list tables --schema '<database.schema>' --format json
 ```
 
-Determine output field types from table metadata, documented expressions, or explicit `::type` casts rather than guessing from column names or small samples. For flexible `object` or `any` columns, inspect only the nested keys and bounded rows needed for the current question. Consult the [ScopeQL reference](../scopeql/index.md) for language rules and function signatures.
+You can also pass `--database '<database>'` directly to `scope catalog list tables` or `scope catalog list views` when scoping by database is sufficient, and inspect a view definition with `scope catalog get --view '<qualified-view-name>' --format json`. Quote case-sensitive or special-character identifiers with backticks inside the argument (for example, ``--table 'scopedb.public.`Events.Daily`'``).
+
+Each column definition in `scope catalog get` reports `data_type`, `comment`, `indexes`, and `expression` for [computed columns](https://www.scopedb.io/docs/reference/computed-columns). Determine output field types from table metadata, documented expressions, or explicit `::type` casts rather than guessing from column names or small samples. For flexible `object` or `any` columns, inspect only the nested keys and bounded rows needed for the current question. Consult the [ScopeQL reference](../scopeql/index.md) for language rules and function signatures.
 
 If the user asked to get started without a specific question, summarize the available user tables and suggest one or two useful questions grounded in those schemas. If query access works but no user tables exist yet, report that the workspace is ready, ask what data they want to bring in, and link the [Console quickstart](https://www.scopedb.io/docs/guides/quickstart) or [ingestion guide](https://www.scopedb.io/docs/guides/ingest-events) instead of creating sample tables on their behalf.
 
