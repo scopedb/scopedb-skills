@@ -14,7 +14,7 @@ Before the first `v0.1.0` tag, `0.1.0` is the unreleased initial candidate. Fixe
 
 After a version has been released, select the next version when preparing the next release's skill changes and update the three fields together. Multiple pull requests can contribute to that unreleased candidate without further increments. Use patch releases for compatible instruction fixes, minor releases for new capabilities, and a new minor line for incompatible changes during `0.x`. From `1.0.0`, use major versions for incompatible changes. Never move a published release tag or reuse its version for different released content.
 
-The skill version is independent of the `scope` CLI version, the ScopeView package version, and the ScopeView document format version. For example, skill `0.1.0` supported CLI `0.2.x` and ScopeView `0.1.1`.
+The skill version is independent of the `scope` CLI version, the ScopeView package version, and the ScopeView document format version. For example, skill `0.1.0` can use CLI `0.2.x` and ScopeView `0.1.1`; changing a supported dependency does not require matching its version number.
 
 ## Installations following main
 
@@ -26,9 +26,7 @@ Skills CLI installations following `main` can receive content updates through th
 
 ## Runtime compatibility
 
-The skill supports stable `scope` CLI `0.3.x` releases and ScopeView `>=0.1.1 <0.2.0`. These ranges express a ScopeDB compatibility policy, not a stability guarantee supplied by SemVer for `0.x` software. Compatible runtime patches normally need no skill change; changes to supported contracts or instructions do.
-
-When migrating from CLI `0.2.x`, move CLI jobs using SDK endpoint and API key variables to a saved login or CI OIDC, rename `SCOPEDB_CONFIG_DIR` to `SCOPEDB_HOME` when using a custom configuration directory, and use workspace IDs in scripts that selected workspaces by display name. See the [CLI connection workflow](skills/scopedb/references/query/cli.md#resolve-connection-state). The [CLI migration notes](https://github.com/scopedb/scopedb-cli/blob/v0.3.0/CHANGELOG.md#breaking-changes) give no support end date or backport commitments for `0.2.x`.
+The skill supports stable `scope` CLI `0.2.x` releases and ScopeView `>=0.1.1 <0.2.0`. These ranges express a ScopeDB compatibility policy, not a stability guarantee supplied by SemVer for `0.x` software. Compatible runtime patches normally need no skill change; changes to supported contracts or instructions do.
 
 Before recommending a runtime patch, verify the skill's existing workflows against the candidate artifact: CLI flags, authentication/workspace behavior, JSON shape, exact numeric output, and success/error handling; ScopeView document validation, HTML export, exact readings, NULL/zero handling, and the documented Node.js requirement. Use synthetic inputs and an isolated test environment. An incompatible change requires a new compatibility line and coordinated skill guidance rather than relying on an agent to infer the new contract from help output.
 
