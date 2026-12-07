@@ -10,11 +10,11 @@ Keep these three values identical:
 - `.claude-plugin/marketplace.json`: `metadata.version`
 - `.claude-plugin/marketplace.json`: `plugins[0].version`
 
-Before the first `v0.1.0` tag, `0.1.0` is the unreleased initial candidate. Fixes and documentation changes made while preparing it retain `0.1.0`. Do not increment the version for each pull request.
+Before the first `v0.1.0` tag, `0.1.0` was the unreleased initial candidate. Fixes and documentation changes made while preparing an unreleased candidate retain its version; do not increment the version for each pull request.
 
 After a version has been released, select the next version when preparing the next release's skill changes and update the three fields together. Multiple pull requests can contribute to that unreleased candidate without further increments. Use patch releases for compatible instruction fixes, minor releases for new capabilities, and a new minor line for incompatible changes during `0.x`. From `1.0.0`, use major versions for incompatible changes. Never move a published release tag or reuse its version for different released content.
 
-The skill version is independent of the `scope` CLI version, the ScopeView package version, and the ScopeView document format version. For example, skill `0.1.0` can use CLI `0.2.x` and ScopeView `0.1.1`; changing a supported dependency does not require matching its version number.
+The skill version is independent of the `scope` CLI version, the ScopeView package version, and the ScopeView document format version. Changing a supported runtime or workflow does not require matching its version number.
 
 ## Installations following main
 
@@ -26,11 +26,11 @@ Skills CLI installations following `main` can receive content updates through th
 
 ## Runtime compatibility
 
-The skill supports stable `scope` CLI `0.2.x` releases and ScopeView `>=0.1.1 <0.2.0`. These ranges express a ScopeDB compatibility policy, not a stability guarantee supplied by SemVer for `0.x` software. Compatible runtime patches normally need no skill change; changes to supported contracts or instructions do.
+The skill targets the latest stable `scope` CLI release and ScopeView `>=0.1.1 <0.2.0`. These targets express a ScopeDB compatibility policy, not a stability guarantee supplied by SemVer for `0.x` software. Compatible runtime updates normally need no skill change; breaking changes to CLI commands, authentication, output contracts, or ScopeView documents do.
 
-Before recommending a runtime patch, verify the skill's existing workflows against the candidate artifact: CLI flags, authentication/workspace behavior, JSON shape, exact numeric output, and success/error handling; ScopeView document validation, HTML export, exact readings, NULL/zero handling, and the documented Node.js requirement. Use synthetic inputs and an isolated test environment. An incompatible change requires a new compatibility line and coordinated skill guidance rather than relying on an agent to infer the new contract from help output.
+Before cutting a skill release or recommending a runtime update, verify the skill's workflows against the current stable artifacts: CLI flags, authentication/workspace behavior, JSON shape, exact numeric output, and success/error handling; ScopeView document validation, HTML export, exact readings, NULL/zero handling, and the documented Node.js requirement. Use synthetic inputs and an isolated test environment.
 
-When changing a supported line, document the replacement and migration steps and link the runtime project's published support policy, including the old line's support end date and which fixes will be backported. Do not promise indefinite support for an old runtime or assume its availability guarantees continued compatibility with the hosted service. Include updated dependency guidance in the skill's next release, retaining the candidate version if it has not yet been released.
+Keep skill instructions focused on current supported behavior rather than accumulating historical migration rules. When a skill release updates workflows for an incompatible runtime change, summarize the user-visible changes and link the runtime project's own upgrade guide in the GitHub release notes for that `vX.Y.Z` tag.
 
 ## Release checklist
 
