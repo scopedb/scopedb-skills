@@ -24,7 +24,7 @@ scope catalog get --table '<qualified-table-name>' --format json
 
 When the table is already named, run `scope catalog get --table '<qualified-table-name>' --format json` directly. When discovering unknown schemas, start with `scope catalog list databases`, then `scope catalog list schemas --database '<database>'` and `scope catalog list tables --schema '<database.schema>'` (or `scope catalog list tables --database '<database>'`); omit scope filters only when listing a small workspace. Use `scope catalog list views` to discover views.
 
-Each column definition shows its `data_type`, `comment`, and `indexes`, plus the `expression` for a [computed column](https://www.scopedb.io/docs/reference/computed-columns). Catalog discovery works with legacy statements disabled. If the workspace enables system views, `FROM system.tables` can also list tables. `DESCRIBE TABLE` additionally requires legacy statements.
+Each column definition shows its `data_type`, `comment`, and `indexes`, plus the `expression` for a [computed column](https://www.scopedb.io/docs/reference/computed-columns).
 
 Determine output field types from table metadata, documented expressions, or explicit `::type` casts rather than guessing from column names or small samples. For flexible `object` or `any` columns, inspect only the nested keys and bounded rows needed for the current question. Consult the [ScopeQL reference](../scopeql/index.md) for language rules and function signatures.
 
